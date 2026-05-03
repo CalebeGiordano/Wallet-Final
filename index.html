@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>FoodApp Pro Max - Imagens Reais</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #e55a2b;
+            --primary-light: #FF8C42;
+            --secondary: #4CAF50;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --dark: #1a1a2e;
+            --gray: #6c757d;
+            --light-gray: #f8f9fa;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* iPhone Mockup */
+        .iphone-container {
+            display: inline-block;
+            transform: scale(0.92);
+            transform-origin: center;
+            max-width: 100%;
+        }
+
+        .iphone {
+            width: 390px;
+            height: 844px;
+            background: #1c1c1e;
+            border-radius: 56px;
+            padding: 12px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.5), 0 0 0 8px rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .iphone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            border-radius: 44px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dynamic-island {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 35px;
+            background: #000;
+            border-radius: 20px;
+            z-index: 100;
+        }
+
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            padding: 20px;
+            color: white;
+        }
+
+        .user-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .user-name h4 {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .user-name p {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .level-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .level-badge small {
+            font-size: 9px;
+            opacity: 0.9;
+        }
+
+        .wallet-card-main {
+            background: rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .wallet-label {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .wallet-amount {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .wallet-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .wallet-btn {
+            flex: 1;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 8px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: white;
+            padding: 6px 12px;
+            gap: 6px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            background: none;
+            border-radius: 10px;
+            color: var(--gray);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 11px;
+        }
+
+        .tab i {
+            font-size: 18px;
+        }
+
+        .tab.active {
+            background: rgba(255,107,53,0.1);
+            color: var(--primary);
+        }
+
+        /* Content */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Categories */
+        .category-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            scrollbar-width: none;
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-item {
+            text-align: center;
+            min-width: 65px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .category-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .category-icon {
+            width: 55px;
+            height: 55px;
+            background: white;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .category-name {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        /* Product Cards - COM IMAGENS REAIS */
+        .product-card {
+            background: white;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateX(3px);
+            box-shadow: 0 4px 12px rgba(255,107,53,0.2);
+        }
+
+        .product-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            flex-shrink: 0;
+        }
+
+        .product-info {
+            flex: 1;
+            padding-right: 50px;
+        }
+
+        .product-name {
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .product-desc {
+            font-size: 11px;
+            color: var(--gray);
+            margin-bottom: 3px;
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 10px;
+            font-size: 10px;
+            color: var(--primary);
+        }
+
+        .product-price {
+            font-weight: bold;
+            font-size: 16px;
+            color: var(--primary);
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+        }
+
+        .badge-popular {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--primary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 9px;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        /* Offers Banner */
+        .offers-banner {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 20px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Transaction & Order Cards */
+        .transaction-item, .order-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .order-status {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .status-preparing { background: #fff3cd; color: #856404; }
+        .status-delivering { background: #cce5ff; color: #004085; }
+        .status-delivered { background: #d4edda; color: #155724; }
+
+        .cancel-order-btn {
+            margin-top: 10px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 10px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 340px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .modal-product-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            background-size: cover;
+            background-position: center;
+            border: 3px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .modal-product-price {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            margin: 15px 0 10px 0;
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .ingredient-item {
+            background: var(--light-gray);
+            border-radius: 10px;
+            padding: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #e9ecef;
+        }
+
+        .ingredient-item.selected {
+            background: rgba(255,107,53,0.1);
+            border-color: var(--primary);
+        }
+
+        .ingredient-name {
+            font-size: 12px;
+        }
+
+        .ingredient-price {
+            font-size: 11px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .observations-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 12px;
+            resize: vertical;
+        }
+
+        .quantity-selector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .modal-total {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 15px 0;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            padding: 15px 20px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .modal-btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .modal-btn-secondary {
+            background: var(--gray);
+            color: white;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            z-index: 1100;
+            transition: transform 0.3s;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .content-area::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .content-area::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 2px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div class="iphone-container">
+    <div class="iphone">
+        <div class="dynamic-island"></div>
+        <div class="iphone-screen">
+            <div class="app-header">
+                <div class="user-section">
+                    <div class="user-info">
+                        <div class="user-avatar"><i class="fas fa-user"></i></div>
+                        <div class="user-name">
+                            <h4>Bem-vindo</h4>
+                            <p>João Silva</p>
+                        </div>
+                    </div>
+                    <div class="level-badge">
+                        <small><i class="fas fa-crown"></i> Nível</small>
+                        <strong id="userLevel">Bronze</strong>
+                    </div>
+                </div>
+                <div class="wallet-card-main">
+                    <div class="wallet-label"><i class="fas fa-wallet"></i> Saldo</div>
+                    <div class="wallet-amount" id="walletAmount">R$ 0,00</div>
+                    <div class="wallet-actions">
+                        <button class="wallet-btn" onclick="openAddMoneyModal()"><i class="fas fa-plus"></i> Adicionar</button>
+                        <button class="wallet-btn" onclick="openWithdrawModal()"><i class="fas fa-money-bill"></i> Sacar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-page="home"><i class="fas fa-home"></i><span>Início</span></button>
+                <button class="tab" data-page="wallet"><i class="fas fa-wallet"></i><span>Carteira</span></button>
+                <button class="tab" data-page="orders"><i class="fas fa-shopping-bag"></i><span>Pedidos</span></button>
+                <button class="tab" data-page="profile"><i class="fas fa-user"></i><span>Perfil</span></button>
+            </div>
+
+            <div class="content-area">
+                <div id="page-home" class="page active">
+                    <div class="offers-banner">
+                        <div><strong>🔥 Ofertas do Dia</strong><div style="font-size: 10px;">20% OFF na primeira compra</div></div>
+                        <i class="fas fa-tag" style="font-size: 28px;"></i>
+                    </div>
+                    <div class="category-scroll" id="categories">
+                        <div class="category-item" data-category="all"><div class="category-icon">🍽️</div><div class="category-name">Todos</div></div>
+                        <div class="category-item" data-category="burgers"><div class="category-icon">🍔</div><div class="category-name">Burgers</div></div>
+                        <div class="category-item" data-category="pizzas"><div class="category-icon">🍕</div><div class="category-name">Pizzas</div></div>
+                        <div class="category-item" data-category="japonesa"><div class="category-icon">🍣</div><div class="category-name">Japonesa</div></div>
+                        <div class="category-item" data-category="bebidas"><div class="category-icon">🥤</div><div class="category-name">Bebidas</div></div>
+                    </div>
+                    <div id="productsContainer"></div>
+                </div>
+
+                <div id="page-wallet" class="page">
+                    <div style="background: white; border-radius: 14px; padding: 15px; margin-bottom: 15px;">
+                        <h3 style="font-size: 14px; margin-bottom: 10px;"><i class="fas fa-chart-line"></i> Resumo</h3>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px;"><span>Total gasto:</span><strong id="totalGasto">R$ 0,00</strong></div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px;"><span>Cashback:</span><strong id="totalCashback" style="color: var(--secondary);">R$ 0,00</strong></div>
+                        <div style="display: flex; justify-content: space-between; font-size: 12px;"><span>Pontos:</span><strong id="totalPontos">0</strong></div>
+                    </div>
+                    <h3 style="font-size: 14px; margin-bottom: 10px;"><i class="fas fa-history"></i> Transações</h3>
+                    <div id="transactionsContainer"></div>
+                </div>
+
+                <div id="page-orders" class="page"><div id="ordersContainer"></div></div>
+
+                <div id="page-profile" class="page">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 32px; color: white;"><i class="fas fa-user"></i></div>
+                        <h3 style="margin-top: 10px;">João Silva</h3>
+                        <p style="font-size: 12px; color: var(--gray);">joao.silva@email.com</p>
+                    </div>
+                    <div style="background: white; border-radius: 14px; padding: 15px; margin-bottom: 15px;">
+                        <h3 style="font-size: 14px; margin-bottom: 10px;"><i class="fas fa-chart-simple"></i> Estatísticas</h3>
+                        <div style="font-size: 12px;"><div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span>Pedidos:</span><strong id="statPedidos">0</strong></div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span>Gasto total:</span><strong id="statGasto">R$ 0,00</strong></div>
+                        <div style="display: flex; justify-content: space-between;"><span>Nível:</span><strong id="statNivel" style="color: var(--primary);">Bronze</strong></div></div>
+                    </div>
+                    <button onclick="clearAllData()" style="width: 100%; padding: 12px; background: var(--danger); color: white; border: none; border-radius: 12px; font-weight: bold; cursor: pointer;"><i class="fas fa-trash-alt"></i> Limpar Dados</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modals -->
+<div id="modalAddMoney" class="modal"><div class="modal-content"><div class="modal-header"><h3 style="font-size: 16px;">Adicionar Saldo</h3></div><div class="modal-body"><input type="number" id="addAmount" placeholder="Valor" style="width: 100%; padding: 12px; border-radius: 10px; border: 2px solid #e9ecef;"><div style="display: flex; gap: 8px; margin-top: 10px;"><button onclick="setQuickAmount(10)" style="flex:1; padding: 8px; background: var(--primary); color: white; border: none; border-radius: 8px;">R$10</button><button onclick="setQuickAmount(20)" style="flex:1; padding: 8px; background: var(--primary); color: white; border: none; border-radius: 8px;">R$20</button><button onclick="setQuickAmount(50)" style="flex:1; padding: 8px; background: var(--primary); color: white; border: none; border-radius: 8px;">R$50</button></div></div><div class="modal-footer"><button class="modal-btn modal-btn-secondary" onclick="closeModal('modalAddMoney')">Cancelar</button><button class="modal-btn modal-btn-primary" onclick="confirmAddMoney()">Adicionar</button></div></div></div>
+
+<div id="modalWithdraw" class="modal"><div class="modal-content"><div class="modal-header"><h3 style="font-size: 16px;">Sacar Saldo</h3></div><div class="modal-body"><input type="number" id="withdrawAmount" placeholder="Valor" style="width: 100%; padding: 12px; border-radius: 10px; border: 2px solid #e9ecef;"><div id="withdrawWarning" style="margin-top: 8px; font-size: 11px; color: var(--warning);"></div></div><div class="modal-footer"><button class="modal-btn modal-btn-secondary" onclick="closeModal('modalWithdraw')">Cancelar</button><button class="modal-btn modal-btn-primary" onclick="confirmWithdraw()">Sacar</button></div></div></div>
+
+<div id="modalProduct" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-product-image" id="modalProductImage"></div>
+            <h3 id="modalProductName" style="font-size: 18px;"></h3>
+            <div class="modal-product-price" id="modalProductBasePrice"></div>
+        </div>
+        <div class="modal-body">
+            <p id="modalProductDesc" style="font-size: 12px; color: var(--gray); text-align: center;"></p>
+            
+            <div class="section-title"><i class="fas fa-plus-circle"></i> Adicionais (opcionais)</div>
+            <div class="ingredients-grid" id="ingredientsContainer"></div>
+            
+            <div class="section-title"><i class="fas fa-pen"></i> Observações</div>
+            <textarea class="observations-input" id="productObservations" rows="2" placeholder="Ex: Sem cebola, ponto da carne, etc..."></textarea>
+            
+            <div class="section-title"><i class="fas fa-shopping-cart"></i> Quantidade</div>
+            <div class="quantity-selector">
+                <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
+                <span class="quantity-value" id="quantityValue">1</span>
+                <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+            </div>
+            
+            <div class="modal-total" id="modalTotal"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="modal-btn modal-btn-secondary" onclick="closeModal('modalProduct')">Cancelar</button>
+            <button class="modal-btn modal-btn-primary" onclick="confirmPurchase()"><i class="fas fa-check"></i> Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    // ==================== PRODUTOS COM IMAGENS REAIS ====================
+    const products = [
+        { id: 1, name: 'X-Burger Artesanal', price: 32.90, description: 'Hambúrguer 180g, queijo cheddar, alface, tomate', time: '15-20min', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=150&h=150&fit=crop', category: 'burgers', sales: 150, ingredients: [
+            { name: 'Bacon Extra', price: 5.00 }, { name: 'Cebola Caramelizada', price: 3.00 }, { name: 'Queijo Extra', price: 4.00 }, { name: 'Ovo Frito', price: 3.50 }, { name: 'Molho Especial', price: 2.00 }
+        ]},
+        { id: 2, name: 'X-Bacon Supreme', price: 38.90, description: 'Hambúrguer com bacon crocante, onion rings', time: '15-20min', image: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=150&h=150&fit=crop', category: 'burgers', sales: 120, ingredients: [
+            { name: 'Bacon Extra', price: 5.00 }, { name: 'Queijo Extra', price: 4.00 }, { name: 'Ovo Frito', price: 3.50 }
+        ]},
+        { id: 3, name: 'Pizza Margherita', price: 49.90, description: 'Molho de tomate, mussarela, manjericão', time: '30-35min', image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=150&h=150&fit=crop', category: 'pizzas', sales: 200, ingredients: [
+            { name: 'Borda Recheada', price: 8.00 }, { name: 'Pepperoni', price: 7.00 }, { name: 'Azeitonas', price: 3.00 }
+        ]},
+        { id: 4, name: 'Pizza Pepperoni', price: 59.90, description: 'Molho de tomate, mussarela, pepperoni', time: '30-35min', image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=150&h=150&fit=crop', category: 'pizzas', sales: 180, ingredients: [
+            { name: 'Borda Recheada', price: 8.00 }, { name: 'Calabresa', price: 6.00 }
+        ]},
+        { id: 5, name: 'Sushi Combo', price: 79.90, description: '20 peças variadas (salmão, atum, camarão)', time: '20-25min', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=150&h=150&fit=crop', category: 'japonesa', sales: 95, ingredients: [
+            { name: 'Hossomaki Extra', price: 10.00 }, { name: 'Uramaki Especial', price: 12.00 }
+        ]},
+        { id: 6, name: 'Temaki Especial', price: 32.90, description: 'Temaki de salmão com cream cheese', time: '15-20min', image: 'https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=150&h=150&fit=crop', category: 'japonesa', sales: 80, ingredients: [
+            { name: 'Salmão Extra', price: 8.00 }, { name: 'Cream Cheese', price: 4.00 }
+        ]},
+        { id: 7, name: 'Coca-Cola 2L', price: 12.90, description: 'Refrigerante gelado', time: '5min', image: 'https://images.unsplash.com/photo-1554866585-cd94860890b7?w=150&h=150&fit=crop', category: 'bebidas', sales: 300, ingredients: []},
+        { id: 8, name: 'Suco Natural', price: 8.90, description: 'Laranja, limão ou abacaxi', time: '5min', image: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?w=150&h=150&fit=crop', category: 'bebidas', sales: 180, ingredients: []}
+    ];
+
+    let balance = 150.00;
+    let cashback = 0;
+    let loyaltyPoints = 0;
+    let transactions = [];
+    let orders = [];
+    let selectedProduct = null;
+    let selectedQuantity = 1;
+    let selectedIngredients = [];
+
+    function loadData() {
+        const saved = localStorage.getItem('foodapp_data');
+        if (saved) { const data = JSON.parse(saved); balance = data.balance || 150; cashback = data.cashback || 0; loyaltyPoints = data.loyaltyPoints || 0; transactions = data.transactions || []; orders = data.orders || []; }
+        if (transactions.length === 0) addTransaction('Depósito inicial', 150, 'deposit');
+        updateUI();
+    }
+
+    function saveData() { localStorage.setItem('foodapp_data', JSON.stringify({ balance, cashback, loyaltyPoints, transactions, orders })); updateUI(); }
+
+    function addTransaction(desc, amount, type) { transactions.unshift({ id: Date.now(), description: desc, amount, type, date: new Date().toLocaleString('pt-BR') }); saveData(); renderTransactions(); }
+
+    function addCashback(amount) { const cb = amount * 0.05; cashback += cb; loyaltyPoints += Math.floor(amount / 10); saveData(); showToast(`+R$ ${cb.toFixed(2)} cashback! +${Math.floor(amount / 10)} pontos!`); return cb; }
+
+    function updateUI() {
+        document.getElementById('walletAmount').innerHTML = `R$ ${balance.toFixed(2)}`;
+        document.getElementById('totalGasto').innerHTML = `R$ ${orders.reduce((s, o) => s + o.total, 0).toFixed(2)}`;
+        document.getElementById('totalCashback').innerHTML = `R$ ${cashback.toFixed(2)}`;
+        document.getElementById('totalPontos').innerHTML = loyaltyPoints;
+        document.getElementById('statPedidos').innerHTML = orders.length;
+        document.getElementById('statGasto').innerHTML = `R$ ${orders.reduce((s, o) => s + o.total, 0).toFixed(2)}`;
+        const level = loyaltyPoints >= 500 ? 'Platina' : loyaltyPoints >= 200 ? 'Ouro' : loyaltyPoints >= 50 ? 'Prata' : 'Bronze';
+        document.getElementById('userLevel').innerHTML = level;
+        document.getElementById('statNivel').innerHTML = level;
+    }
+
+    function renderProducts(category = 'all') {
+        const container = document.getElementById('productsContainer');
+        let filtered = category === 'all' ? products : products.filter(p => p.category === category);
+        container.innerHTML = filtered.map(p => `
+            <div class="product-card" onclick="openProductModal(${p.id})">
+                ${p.sales > 150 ? '<div class="badge-popular">🔥 Mais Pedido</div>' : ''}
+                <div class="product-image" style="background-image: url('${p.image}');"></div>
+                <div class="product-info">
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-desc">${p.description.substring(0, 35)}...</div>
+                    <div class="product-meta"><span>⏱️ ${p.time}</span><span>📦 ${p.sales}+</span></div>
+                </div>
+                <div class="product-price">R$ ${p.price.toFixed(2)}</div>
+            </div>
+        `).join('');
+    }
+
+    function openProductModal(productId) {
+        selectedProduct = products.find(p => p.id === productId);
+        selectedQuantity = 1;
+        selectedIngredients = [];
+        
+        document.getElementById('modalProductImage').style.backgroundImage = `url('${selectedProduct.image}')`;
+        document.getElementById('modalProductImage').style.backgroundSize = 'cover';
+        document.getElementById('modalProductImage').style.backgroundPosition = 'center';
+        document.getElementById('modalProductName').innerHTML = selectedProduct.name;
+        document.getElementById('modalProductBasePrice').innerHTML = `R$ ${selectedProduct.price.toFixed(2)}`;
+        document.getElementById('modalProductDesc').innerHTML = selectedProduct.description;
+        document.getElementById('quantityValue').innerHTML = selectedQuantity;
+        document.getElementById('productObservations').value = '';
+        
+        const ingredientsContainer = document.getElementById('ingredientsContainer');
+        if (selectedProduct.ingredients && selectedProduct.ingredients.length > 0) {
+            ingredientsContainer.innerHTML = selectedProduct.ingredients.map(ing => `
+                <div class="ingredient-item" onclick="toggleIngredient('${ing.name}', ${ing.price}, this)">
+                    <span class="ingredient-name">${ing.name}</span>
+                    <span class="ingredient-price">+R$ ${ing.price.toFixed(2)}</span>
+                </div>
+            `).join('');
+        } else {
+            ingredientsContainer.innerHTML = '<div style="text-align: center; padding: 10px; color: var(--gray);">Nenhum adicional disponível</div>';
+        }
+        
+        updateModalTotal();
+        document.getElementById('modalProduct').classList.add('show');
+    }
+
+    function toggleIngredient(name, price, element) {
+        const index = selectedIngredients.findIndex(i => i.name === name);
+        if (index === -1) {
+            selectedIngredients.push({ name, price });
+            element.classList.add('selected');
+        } else {
+            selectedIngredients.splice(index, 1);
+            element.classList.remove('selected');
+        }
+        updateModalTotal();
+    }
+
+    function changeQuantity(delta) {
+        selectedQuantity = Math.max(1, selectedQuantity + delta);
+        document.getElementById('quantityValue').innerHTML = selectedQuantity;
+        updateModalTotal();
+    }
+
+    function updateModalTotal() {
+        const baseTotal = selectedProduct.price * selectedQuantity;
+        const extrasTotal = selectedIngredients.reduce((sum, ing) => sum + ing.price, 0) * selectedQuantity;
+        document.getElementById('modalTotal').innerHTML = `Total: R$ ${(baseTotal + extrasTotal).toFixed(2)}`;
+    }
+
+    function confirmPurchase() {
+        if (!selectedProduct) return;
+        const observations = document.getElementById('productObservations').value;
+        const baseTotal = selectedProduct.price * selectedQuantity;
+        const extrasTotal = selectedIngredients.reduce((sum, ing) => sum + ing.price, 0) * selectedQuantity;
+        const total = baseTotal + extrasTotal;
+        
+        if (balance >= total) {
+            balance -= total;
+            const cashbackEarned = addCashback(total);
+            let extrasText = selectedIngredients.length ? `\n➕ ${selectedIngredients.map(i => i.name).join(', ')}` : '';
+            if (observations) extrasText += `\n📝 ${observations}`;
+            addTransaction(`${selectedQuantity}x ${selectedProduct.name}${extrasText}`, total, 'purchase');
+            
+            orders.unshift({
+                id: Date.now(),
+                productName: selectedProduct.name,
+                productImage: selectedProduct.image,
+                quantity: selectedQuantity,
+                extras: selectedIngredients,
+                observations: observations,
+                total: total,
+                cashback: cashbackEarned,
+                date: new Date().toLocaleString('pt-BR'),
+                status: 'preparing',
+                statusText: 'Em preparação'
+            });
+            
+            saveData();
+            renderOrders();
+            renderTransactions();
+            showToast(`✅ Pedido realizado! ${selectedProduct.name}`);
+            closeModal('modalProduct');
+            
+            setTimeout(() => updateOrderStatus(orders[0].id), 5000);
+        } else {
+            showToast(`❌ Saldo insuficiente! Falta R$ ${(total - balance).toFixed(2)}`);
+        }
+    }
+
+    function updateOrderStatus(orderId) {
+        const order = orders.find(o => o.id === orderId);
+        if (order && order.status === 'preparing') {
+            order.status = 'delivering';
+            order.statusText = 'Saiu para entrega';
+            saveData();
+            renderOrders();
+            showToast(`🚚 Pedido saiu para entrega!`);
+            setTimeout(() => { if (order.status === 'delivering') { order.status = 'delivered'; order.statusText = 'Entregue'; saveData(); renderOrders(); showToast(`✅ Pedido entregue! Bom apetite!`); } }, 8000);
+        }
+    }
+
+    function renderOrders() {
+        const container = document.getElementById('ordersContainer');
+        if (orders.length === 0) { container.innerHTML = '<div style="text-align: center; padding: 40px;"><i class="fas fa-shopping-bag" style="font-size: 48px; color: var(--gray);"></i><p>Nenhum pedido</p></div>'; return; }
+        container.innerHTML = orders.map(o => `<div class="order-card"><div class="order-header"><strong>${o.productName}</strong><span class="order-status status-${o.status}">${o.status === 'preparing' ? '🍳' : o.status === 'delivering' ? '🚚' : '✅'} ${o.statusText}</span></div><div>📦 ${o.quantity}x</div>${o.extras && o.extras.length ? `<div style="font-size: 11px; color: var(--gray);">➕ ${o.extras.map(e => e.name).join(', ')}</div>` : ''}${o.observations ? `<div style="font-size: 11px; color: var(--primary);">📝 ${o.observations}</div>` : ''}<div style="font-weight: bold; color: var(--primary); margin-top: 5px;">R$ ${o.total.toFixed(2)}</div><div style="font-size: 10px; color: var(--gray);">${o.date}</div>${o.status !== 'delivered' && o.status !== 'cancelled' ? `<button class="cancel-order-btn" onclick="cancelOrder(${o.id})"><i class="fas fa-times"></i> Cancelar</button>` : ''}</div>`).join('');
+    }
+
+    function cancelOrder(orderId) {
+        if (confirm('Cancelar pedido? Valor será reembolsado.')) {
+            const idx = orders.findIndex(o => o.id === orderId);
+            if (idx !== -1 && orders[idx].status !== 'delivered') {
+                balance += orders[idx].total;
+                orders.splice(idx, 1);
+                saveData();
+                renderOrders();
+                renderTransactions();
+                showToast(`✅ Pedido cancelado! Reembolso realizado.`);
+            }
+        }
+    }
+
+    function renderTransactions() {
+        const container = document.getElementById('transactionsContainer');
+        if (transactions.length === 0) { container.innerHTML = '<div style="text-align: center; padding: 20px;">Nenhuma transação</div>'; return; }
+        container.innerHTML = transactions.slice(0, 8).map(t => `<div class="transaction-item"><div><div style="font-weight: 600; font-size: 12px;">${t.description}</div><div style="font-size: 10px; color: var(--gray);">${t.date}</div></div><div style="font-weight: bold; color: ${t.type === 'deposit' ? '#4CAF50' : '#dc3545'};">${t.type === 'deposit' ? '+' : '-'} R$ ${t.amount.toFixed(2)}</div></div>`).join('');
+    }
+
+    function openAddMoneyModal() { document.getElementById('modalAddMoney').classList.add('show'); }
+    function openWithdrawModal() { document.getElementById('withdrawWarning').innerHTML = `Saldo: R$ ${balance.toFixed(2)}`; document.getElementById('modalWithdraw').classList.add('show'); }
+    function setQuickAmount(amount) { document.getElementById('addAmount').value = amount; }
+    function confirmAddMoney() { const v = parseFloat(document.getElementById('addAmount').value); if (v > 0) { balance += v; addTransaction(`Depósito de R$ ${v.toFixed(2)}`, v, 'deposit'); saveData(); renderTransactions(); showToast(`✅ R$ ${v.toFixed(2)} adicionado!`); closeModal('modalAddMoney'); } else showToast('Valor inválido'); }
+    function confirmWithdraw() { const v = parseFloat(document.getElementById('withdrawAmount').value); if (v > 0 && v <= balance) { balance -= v; addTransaction(`Saque de R$ ${v.toFixed(2)}`, v, 'withdraw'); saveData(); renderTransactions(); showToast(`💰 Saque de R$ ${v.toFixed(2)} solicitado!`); closeModal('modalWithdraw'); } else showToast('Saldo insuficiente'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
+    function clearAllData() { if (confirm('⚠️ Limpar todos os dados?')) { localStorage.clear(); location.reload(); } }
+
+    function setupEventListeners() {
+        document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { const p = t.dataset.page; document.querySelectorAll('.tab').forEach(ta => ta.classList.remove('active')); document.querySelectorAll('.page').forEach(pa => pa.classList.remove('active')); t.classList.add('active'); document.getElementById(`page-${p}`).classList.add('active'); }));
+        document.querySelectorAll('.category-item').forEach(c => c.addEventListener('click', () => renderProducts(c.dataset.category)));
+        window.onclick = (e) => { if (e.target.classList.contains('modal')) e.target.classList.remove('show'); };
+    }
+
+    loadData();
+    renderProducts();
+    renderTransactions();
+    renderOrders();
+    setupEventListeners();
+    showToast('Bem-vindo ao FoodApp Pro Max! 🎉');
+</script>
+</body>
+</html>
